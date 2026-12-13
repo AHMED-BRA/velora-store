@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VÉLORA — Wear Your Moment</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style9.css">
+</head>
+
+<body>
+
+<div class="topbar">
+Complimentary delivery on orders over Rs. 8,000 · New season now live
+</div>
+
+<header>
+
+<a class="logo" href="#">VÉLORA<span>.</span></a>
+
+<nav>
+<a href="#shop">Shop</a>
+<a href="#collections">Collections</a>
+<a href="#story">Our story</a>
+</nav>
+
+<div class="head-actions">
+
+<button class="icon-btn" onclick="document.getElementById('search').focus()">⌕</button>
+
+<button class="icon-btn" onclick="openCart()">
+♧ <span class="count" id="cartCount">0</span>
+</button>
+
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+
+<div class="hero-copy">
+
+<div class="eyebrow">The new season · 2026 collection</div>
+
+<h1>Wear your<br><em>moment.</em></h1>
+
+<p>
+Thoughtful silhouettes, beautiful textures and everyday pieces made to move with you.
+Discover a fresh perspective on modern dressing.
+</p>
+
+<a class="btn" href="#shop">
+Explore collection <span>↗</span>
+</a>
+
+</div>
+
+<div class="hero-art">
+
+<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&q=85" alt="Fashion model">
+
+<div class="hero-stamp">
+Made to<br>be yours ✦
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="shop">
+
+<div class="section-head">
+
+<div>
+<div class="eyebrow">Curated for you</div>
+<h2>Shop the edit</h2>
+<div class="sub">Pieces you'll reach for, season after season.</div>
+</div>
+
+<div class="sub">01 — 08 / NEW ARRIVALS</div>
+
+</div>
+
+<div class="category-row">
+
+<button class="chip active" data-filter="All">All pieces</button>
+<button class="chip" data-filter="Women">Women</button>
+<button class="chip" data-filter="Men">Men</button>
+<button class="chip" data-filter="Accessories">Accessories</button>
+
+<input id="search" placeholder="Search pieces...">
+
+</div>
+
+<div class="products" id="products"></div>
+
+</section>
+
+<section class="carousel-section" id="collections">
+
+<div class="eyebrow">A little movement</div>
+
+<h2>Meet the collection</h2>
+
+<p>Explore every angle. Pause the carousel by hovering over it.</p>
+
+<div class="stage">
+<div class="ring" id="ring"></div>
+</div>
+
+<p class="carousel-note">
+Designed to turn heads · VÉLORA studio
+</p>
+
+</section>
+
+<section class="banner" id="story">
+
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Fashion collection">
+
+<div class="banner-copy">
+
+<div class="eyebrow">The VÉLORA point of view</div>
+
+<h2>Style, without<br>the noise.</h2>
+
+<p>
+We believe getting dressed should feel effortless.
+Start with considered essentials, add a piece that feels like you.
+</p>
+
+<a class="btn" href="#shop">Find your fit ↗</a>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+
+<div>
+<a class="logo" href="#">VÉLORA<span>.</span></a>
+
+<p>
+Modern essentials. Thoughtfully chosen.
+Made for the way you move through the world.
+</p>
+</div>
+
+<div class="footlinks">
+<a href="#shop">Shop</a>
+<a href="#collections">Collections</a>
+<a href="#story">About</a>
+</div>
+
+</footer>
+
+<!-- PRODUCT DETAILS -->
+
+<div class="overlay" id="overlay" onclick="closePanels()"></div>
+
+<div class="modal" id="modal">
+
+<img id="modalImg" alt="">
+
+<div class="modal-info">
+
+<button class="close" onclick="closePanels()">×</button>
+
+<div class="eyebrow" id="modalCat"></div>
+
+<h3 id="modalName"></h3>
+
+<strong id="modalPrice"></strong>
+
+<p id="modalDesc">
+An easy, considered piece with a comfortable fit and thoughtful finish.
+</p>
+
+<div class="eyebrow">Choose a size</div>
+
+<div class="size-row">
+
+<button class="size">S</button>
+<button class="size selected">M</button>
+<button class="size">L</button>
+<button class="size">XL</button>
+
+</div>
+
+<button class="btn" onclick="openOrderForm()">
+Buy Now <span>→</span>
+</button>
+<button class="btn" onclick="addSelectedToCart()">
+Add to Bag <span>+</span>
+</button>
+</div>
+</div>
+
+<!-- SHOPPING CART -->
+
+<aside class="drawer" id="drawer">
+
+<div class="drawer-head">
+
+<h3>Your bag <span id="bagCount">(0)</span></h3>
+
+<button class="close" onclick="closePanels()">×</button>
+
+</div>
+
+<div class="cart-items" id="cartItems"></div>
+
+<div class="cart-foot">
+
+<div class="total">
+<span>Subtotal</span>
+<span id="subtotal">Rs. 0</span>
+</div>
+
+<button class="btn" onclick="checkout()">
+Continue to checkout →
+</button>
+
+</div>
+
+</aside>
+
+<!-- ORDER FORM -->
+
+<div class="overlay" id="orderOverlay" onclick="closeOrderForm()"></div>
+
+<section class="order-modal" id="orderModal">
+
+<div class="order-head">
+
+<div>
+<div class="eyebrow">Almost yours</div>
+<h3>Complete your order</h3>
+</div>
+
+<button class="close" onclick="closeOrderForm()">×</button>
+
+</div>
+
+<div class="order-product" id="orderProduct"></div>
+
+<form id="orderForm">
+
+<label>
+Full Name
+<input name="name" required placeholder="Your full name">
+</label>
+
+<label>
+Phone Number
+<input name="phone" required type="tel" placeholder="03XX XXXXXXX">
+</label>
+
+<label>
+Delivery Address
+<textarea name="address" required rows="2" placeholder="House, street, area"></textarea>
+</label>
+
+<div class="form-grid">
+
+<label>
+City
+<input name="city" required placeholder="Your city">
+</label>
+
+<label>
+Quantity
+<input name="quantity" id="orderQty" type="number" min="1" max="10" value="1" required>
+</label>
+
+</div>
+
+<label>
+Size
+
+<select name="size" id="orderSize">
+<option>S</option>
+<option selected>M</option>
+<option>L</option>
+<option>XL</option>
+</select>
+
+</label>
+
+<div class="order-total">
+<span>Order Total</span>
+<strong id="orderTotal"></strong>
+</div>
+
+<button class="btn order-submit" type="submit">
+Place Order →
+</button>
+
+<p class="form-note">
+Demo form: connect a backend to receive real orders.
+</p>
+
+</form>
+
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>

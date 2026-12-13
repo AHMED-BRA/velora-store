@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VÉLORA Admin</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f3ef;
+  margin: 0;
+  padding: 25px;
+  color: #222;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+h1 {
+  letter-spacing: 4px;
+}
+
+.box {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+input, button {
+  padding: 13px;
+  margin: 7px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+button {
+  background: #222;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.order {
+  background: #f5f3ef;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.order button {
+  width: auto;
+  padding: 10px 15px;
+}
+
+#dashboard {
+  display: none;
+}
+
+#message {
+  color: #a22;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>VÉLORA</h1>
+<p>ADMIN DASHBOARD</p>
+
+<div class="box" id="loginBox">
+
+<h2>Admin Login</h2>
+
+<input id="email" type="email" placeholder="Admin Email">
+
+<input id="password" type="password" placeholder="Password">
+
+<button id="loginBtn">Login</button>
+
+<p id="message"></p>
+
+</div>
+
+<div id="dashboard">
+
+<h2>Customer Orders</h2>
+
+<button id="refreshBtn">Refresh Orders</button>
+<button id="logoutBtn">Logout</button>
+
+<div id="orders"></div>
+
+</div>
+
+</div>
+
+<script type="module" src="admin.js"></script>
+
+</body>
+</html>
